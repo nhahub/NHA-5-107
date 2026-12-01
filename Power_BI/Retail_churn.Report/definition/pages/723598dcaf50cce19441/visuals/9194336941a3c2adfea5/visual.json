@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9194336941a3c2adfea5",
+  "position": {
+    "x": 1641.3483146067415,
+    "y": 151.01123595505618,
+    "z": 13000,
+    "height": 149.2134831460674,
+    "width": 278.65168539325839,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Giveaway % of Net Profit"
+                }
+              },
+              "queryRef": "_Measures.Giveaway % of Net Profit",
+              "nativeQueryRef": "Giveaway % of Net Profit"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9bff467bfd690642e5ae",
+  "position": {
+    "x": 0,
+    "y": 150,
+    "z": 5003,
+    "height": 108.62068965517243,
+    "width": 293.10344827586209,
+    "tabOrder": 5003
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Customer Acquisition Cost"
+                }
+              },
+              "queryRef": "_Measures.Avg Customer Acquisition Cost",
+              "nativeQueryRef": "Avg Customer Acquisition Cost"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

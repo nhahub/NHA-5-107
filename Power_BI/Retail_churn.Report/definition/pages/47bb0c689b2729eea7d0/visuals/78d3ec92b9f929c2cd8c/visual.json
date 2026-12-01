@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "78d3ec92b9f929c2cd8c",
+  "position": {
+    "x": 620.4545454545455,
+    "y": 131.81818181818181,
+    "z": 7000,
+    "height": 163.63636363636363,
+    "width": 284.09090909090907,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Paid Unshipped Count"
+                }
+              },
+              "queryRef": "_Measures.Paid Unshipped Count",
+              "nativeQueryRef": "Paid Unshipped Count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

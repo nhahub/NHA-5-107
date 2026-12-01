@@ -2,6 +2,15 @@ table Calendar
 	lineageTag: 043d1bec-ef5f-4b34-b12c-4d35f564476c
 	dataCategory: Time
 
+	measure 'Scatter Color' =
+			
+			VAR AvgCLV = CALCULATE ( [Average CLV], ALL ( dim_customer[customer_country] ) )
+			VAR AvgCAC = CALCULATE ( [Average CAC], ALL ( dim_customer[customer_country] ) )
+			RETURN
+			    IF ( [Average CLV] >= AvgCLV && [Average CAC] <= AvgCAC, "#0D9488", "#D97706" )
+		isHidden
+		lineageTag: 7df4893e-b90e-49da-8c0e-79302c1dcd91
+
 	column Date
 		isKey
 		formatString: dd/mm/yyyy
