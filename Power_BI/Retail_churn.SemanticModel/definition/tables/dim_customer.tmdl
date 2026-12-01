@@ -142,6 +142,22 @@ table dim_customer
 
 		annotation SummarizationSetBy = Automatic
 
+	column Customer_Status =
+			
+			VAR Days = RELATED ( customer_summary[days_since_last_order] )
+			VAR Threshold = RELATED ( customer_summary[churn_threshold_days] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        RELATED ( customer_summary[is_churned] ) = TRUE (), "Churned",
+			        Days > Threshold * 0.7, "At-Risk",
+			        "Active"
+			    )
+		lineageTag: 8a2a7ded-bc70-4978-b4f5-928c0723ff64
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_customer = m
 		mode: import
 		source = ```
