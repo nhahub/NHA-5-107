@@ -55,9 +55,11 @@ table _Measures
 	measure 'Total Net Sales' =
 			
 			SUM(fact_order_items[net_sales_local])
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: Financial Metrics
 		lineageTag: 6789569e-1312-4e66-a751-548cf112576f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Total Profit' =
 			
@@ -133,10 +135,9 @@ table _Measures
 			)
 			
 			```
+		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Financial Metrics
 		lineageTag: d3700542-327d-413f-9acf-c1584b16c41c
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Avg Profit Per Order' = ```
 			
@@ -199,7 +200,7 @@ table _Measures
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'CLV to CAC Ratio' = DIVIDE([Average CLV], [Average CAC], 0)
-		formatString: #,0.00%;-#,0.00%;#,0.00%
+		formatString: #,0.00
 		displayFolder: CEO
 		lineageTag: 7f3d3e1e-1f66-4b2a-be7a-079140e7b5fc
 
@@ -507,14 +508,9 @@ table _Measures
 		displayFolder: CFO\1
 		lineageTag: eed62e5c-bdd9-4ad2-9780-44251616a3f7
 
-	measure 'Giveaway % of Net Profit' = ```
+	measure 'Giveaway % of Net Profit' =
 			
-			DIVIDE(
-			    SUM(fact_orders[discount_amount_local]), 
-			    SUM(fact_orders[profit_local]), 
-			    0
-			)
-			```
+			DIVIDE ( [Total Discount Amount], [Total Profit] )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: CFO\1
 		lineageTag: 35b71111-b171-4806-9c5d-a02e1a16daa3
@@ -551,28 +547,50 @@ table _Measures
 
 	measure 'CLV to CAC Payback Multiple' =
 			
-			DIVIDE([Average CLV], [Average CAC], 0)
+			VAR Cust = VALUES ( fact_orders[customer_key] )
+			VAR CLV =
+			    CALCULATE (
+			        AVERAGE ( dim_customer[Customer_Lifetime_Value] ),
+			        TREATAS ( Cust, dim_customer[customer_key] )
+			    )
+			VAR CAC =
+			    CALCULATE (
+			        AVERAGE ( dim_customer[customer_acquisition_cost] ),
+			        TREATAS ( Cust, dim_customer[customer_key] )
+			    )
+			RETURN
+			    DIVIDE ( CLV, CAC )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: CFO\2
 		lineageTag: ef483da1-d5fd-4320-9c88-476912fc89dd
 
 	measure 'Visual 1 Threshold' =
 			
-			IF(
-			    [CLV to CAC Payback Multiple] < 220,
-			    "REALLOCATE 25% PAID AD CAPITAL AWAY (< 220x Payback)",
-			    "Scale Acquisition Spend"
-			)
+			VAR Rnk =
+			    RANKX (
+			        ALLSELECTED ( fact_orders[marketing_channel] ),
+			        [CLV to CAC Payback Multiple],
+			        ,
+			        DESC,
+			        Dense
+			    )
+			VAR Total = COUNTROWS ( ALLSELECTED ( fact_orders[marketing_channel] ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        Rnk <= 3, "#0F9488",       // أعلى 3 = تيل
+			        Rnk > Total - 3, "#E5214B", // أقل 3 = مرجاني
+			        "#2563EB"                  // الباقي = أزرق
+			    )
 		displayFolder: CFO\2
 		lineageTag: 1fe960e9-b527-4d4f-a95b-02c9b23d71aa
 
-	measure 'First-Order Order Net Profit' = ```
+	measure 'First-Order Order Net Profit' =
 			
-			CALCULATE(
-			    SUM(fact_order_items[profit_local]), 
+			CALCULATE (
+			    AVERAGE ( fact_orders[profit] ),
 			    fact_orders[order_sequence] = 1
 			)
-			```
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: CFO\2
 		lineageTag: 56eabc30-5679-4437-a702-3cc5bf033fb7
@@ -789,6 +807,50 @@ table _Measures
 		formatString: 0
 		displayFolder: Customer Churn\Visual 5
 		lineageTag: c701b09a-6864-4206-9a0b-14d5b8299bf7
+
+	measure 'Unpaid Pending Orders' =
+			
+			CALCULATE (
+			    [Total Orders],
+			    fact_orders[order_status] = "Pending",
+			    fact_orders[payment_status] <> "Paid"
+			)
+		formatString: 0
+		displayFolder: COO\2
+		lineageTag: 806597d7-6dfd-4d29-bc15-a283d34b7a7c
+
+	measure 'Coupon Color' =
+			
+			VAR m = [Profit Margin %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        m > 0.40, "#10B981",
+			        m >= 0.30, "#D97706",
+			        "#E11D48"
+			    )
+		lineageTag: e1892820-6e91-4466-95c9-afbe0e484ebe
+
+	measure 'Total CLV by Purchase Stage' =
+			
+			VAR Cust = VALUES ( fact_orders[customer_key] )
+			RETURN
+			    CALCULATE (
+			        SUM ( dim_customer[Customer_Lifetime_Value] ),
+			        TREATAS ( Cust, dim_customer[customer_key] )
+			    )
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 8dcb8c73-325c-4c47-a45d-57e8dee3204b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Tax & Freight' =
+			
+			[Total Tax Amount] + [Total Shipping Amount]
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: edcc6e44-f6a1-4f05-b218-d5ad16704775
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
 	partition _Measures = m
 		mode: import

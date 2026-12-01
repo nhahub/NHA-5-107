@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "42d7acd347273de29961",
+  "position": {
+    "x": 339.65517241379314,
+    "y": 150,
+    "z": 5004,
+    "height": 108.62068965517243,
+    "width": 275.86206896551727,
+    "tabOrder": 5004
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average CLV"
+                }
+              },
+              "queryRef": "_Measures.Average CLV",
+              "nativeQueryRef": "Average CLV"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

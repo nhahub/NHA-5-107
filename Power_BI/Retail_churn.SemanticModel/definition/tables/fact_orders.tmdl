@@ -309,6 +309,9 @@ table fact_orders
 		lineageTag: c4ea2647-871a-467e-a65c-18cb35986547
 		summarizeBy: none
 		sourceColumn: Coupon_Tiers
+		sortByColumn: Coupon_Sort
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -334,6 +337,9 @@ table fact_orders
 		lineageTag: 27596a6c-43f5-4fb6-a79c-7ebd8ca0fc20
 		summarizeBy: none
 		sourceColumn: Discount Tiers
+		sortByColumn: 'Discount Tier Sort'
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

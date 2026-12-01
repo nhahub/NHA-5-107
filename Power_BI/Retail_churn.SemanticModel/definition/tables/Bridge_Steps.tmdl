@@ -1,0 +1,67 @@
+table Bridge_Steps
+	lineageTag: 8f0fab24-19c1-4699-826b-c7e50e431af4
+
+	measure 'Bridge Value' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( Bridge_Steps[Step] ),
+			    "Gross Sales", [Total Gross Sales],
+			    "Discounts", -[Total Discount Amount],
+			    "Tax & Shipping", [Total Tax Amount] + [Total Shipping Amount],
+			    "Product Cost", -[Total Product Cost],
+			    "Freight", -[Total Shipping Amount]
+			)
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 928ca76e-d0b3-4999-bbd4-22e716443190
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Avg CLV by Purchase Stage' =
+			
+			VAR Cust = VALUES ( fact_orders[customer_key] )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( dim_customer[Customer_Lifetime_Value] ),
+			        TREATAS ( Cust, dim_customer[customer_key] )
+			    )
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 57efa639-44cc-4b22-aee3-e7ca067245b2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column Step
+		lineageTag: 6b773925-2268-4dd1-8471-ef9931135b9b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		formatString: 0
+		lineageTag: c9184e1d-f9aa-4c22-b1e1-3ff860a31423
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Bridge_Steps = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Step", STRING,
+				    "Sort", INTEGER,
+				    {
+				        { "Gross Sales", 1 },
+				        { "Discounts", 2 },
+				        { "Tax & Shipping", 3 },
+				        { "Product Cost", 4 },
+				        { "Freight", 5 }
+				    }
+				)
+
+	annotation PBI_Id = 3db3c0a5a89c49219e948f66ed147dd8
+

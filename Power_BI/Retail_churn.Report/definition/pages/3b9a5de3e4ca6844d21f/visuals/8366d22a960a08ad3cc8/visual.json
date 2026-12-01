@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8366d22a960a08ad3cc8",
+  "position": {
+    "x": 665.51724137931035,
+    "y": 150,
+    "z": 5005,
+    "height": 108.62068965517243,
+    "width": 277.58620689655174,
+    "tabOrder": 5005
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CLV to CAC Payback Multiple"
+                }
+              },
+              "queryRef": "_Measures.CLV to CAC Payback Multiple",
+              "nativeQueryRef": "CLV to CAC Payback Multiple"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

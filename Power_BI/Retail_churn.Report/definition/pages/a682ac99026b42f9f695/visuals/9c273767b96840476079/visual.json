@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9c273767b96840476079",
+  "position": {
+    "x": 343.10344827586209,
+    "y": 153.44827586206898,
+    "z": 3002,
+    "height": 115.51724137931035,
+    "width": 282.75862068965517,
+    "tabOrder": 3002
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Customer Churn Probability %"
+                }
+              },
+              "queryRef": "_Measures.Customer Churn Probability %",
+              "nativeQueryRef": "Customer Churn Probability %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

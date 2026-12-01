@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d118118322992ef297f1",
+  "position": {
+    "x": 811.5533638605142,
+    "y": 149.32581895033462,
+    "z": 8000,
+    "height": 149.32581895033462,
+    "width": 352.75519549137016,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Negative Review Share %"
+                }
+              },
+              "queryRef": "_Measures.Negative Review Share %",
+              "nativeQueryRef": "Negative Review Share %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

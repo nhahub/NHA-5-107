@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3b83a5f5fd6e2c63a9e7",
+  "position": {
+    "x": 396.03804156393096,
+    "y": 149.32581895033462,
+    "z": 5000,
+    "height": 149.32581895033462,
+    "width": 393.87389926030289,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Controllable Operational Failure Share %"
+                }
+              },
+              "queryRef": "_Measures.Controllable Operational Failure Share %",
+              "nativeQueryRef": "Controllable Operational Failure Share %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "281e7dc6f196ca1535b5",
+  "position": {
+    "x": 927.27272727272725,
+    "y": 131.81818181818181,
+    "z": 5000,
+    "height": 163.63636363636363,
+    "width": 261.36363636363637,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cancelled Net Sales"
+                }
+              },
+              "queryRef": "_Measures.Cancelled Net Sales",
+              "nativeQueryRef": "Cancelled Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
