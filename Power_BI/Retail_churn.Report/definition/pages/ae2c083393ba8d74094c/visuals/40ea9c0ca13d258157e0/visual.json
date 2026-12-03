@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "40ea9c0ca13d258157e0",
   "position": {
     "x": 0,
     "y": 74.858591577030055,
-    "z": 13000,
+    "z": 11000,
     "height": 61.24793856302459,
     "width": 770.70322691805939,
-    "tabOrder": 13000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "bookmarkNavigator",

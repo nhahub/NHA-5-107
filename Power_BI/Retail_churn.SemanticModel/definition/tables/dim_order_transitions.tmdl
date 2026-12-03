@@ -1,0 +1,49 @@
+table dim_order_transitions
+	lineageTag: fb343cab-1e7d-45b8-abdf-1edff8f8e0b5
+
+	column Transition_Label
+		lineageTag: 5bffadd1-47d2-47eb-847c-18bdb95c449e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Transition_Label]
+		sortByColumn: Sort_Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort_Order
+		formatString: 0
+		lineageTag: 5de5c358-850c-4e32-9ae4-871b3b5f78f3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort_Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Sequence
+		formatString: 0
+		lineageTag: fd37f293-9c56-4e13-9693-ff4eb6a25df4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Start_Sequence]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_order_transitions = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Transition_Label", STRING,
+				    "Sort_Order", INTEGER,
+				    "Start_Sequence", INTEGER,
+				    {
+				        {"Order #1 -> #2", 1, 1},
+				        {"Order #2 -> #3", 2, 2},
+				        {"Order #3 -> #4", 3, 3},
+				        {"Order #4 -> #5", 4, 4},
+				        {"Order #5+",      5, 5}
+				    }
+				)
+
+	annotation PBI_Id = 5919e1f995024157b8095892bc513a54
+

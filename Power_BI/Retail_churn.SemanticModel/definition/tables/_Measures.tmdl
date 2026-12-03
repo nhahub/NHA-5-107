@@ -636,61 +636,6 @@ table _Measures
 		displayFolder: CFO\2
 		lineageTag: 518197b4-3da6-40c7-b794-01bfd9e75712
 
-	measure 'Order #1 -> #2' =
-			
-			VAR Order1Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 1)
-			VAR Order2Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 2)
-			RETURN DIVIDE(Order1Count - Order2Count, Order1Count, 0)
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Customer Churn
-		lineageTag: 6aff9533-5e14-49bc-80f4-31cf6dcef848
-
-	measure 'Order #2 -> #3' =
-			
-			VAR Order1Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 2)
-			VAR Order2Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 3)
-			RETURN DIVIDE(Order1Count - Order2Count, Order1Count, 0)
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Customer Churn
-		lineageTag: b9ea505e-7634-41a0-9d0b-76f84317bb7f
-
-	measure 'Order #3 -> #4' =
-			
-			VAR Order1Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 3)
-			VAR Order2Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 4)
-			RETURN DIVIDE(Order1Count - Order2Count, Order1Count, 0)
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Customer Churn
-		lineageTag: 67dc3a2d-05d3-4284-976c-2ec991b1ce34
-
-	measure 'Order #4 -> #5' =
-			
-			VAR Order1Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 4)
-			VAR Order2Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 5)
-			RETURN DIVIDE(Order1Count - Order2Count, Order1Count, 0)
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Customer Churn
-		lineageTag: 831a8644-1b0f-4b65-9d1d-7e0cc6de1030
-
-	measure 'Order #5+' =
-			
-			VAR Order1Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 5)
-			VAR Order2Count = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), fact_orders[order_sequence] >= 6)
-			RETURN DIVIDE(Order1Count - Order2Count, Order1Count, 0)
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Customer Churn
-		lineageTag: 03eca743-1d6e-4c7d-a706-13509a0f7c85
-
-	measure 'Visual 1 Thresholds' =
-			
-			IF(
-			    [Order #1 -> #2] >= 0.20 || [Order #2 -> #3] >= 0.20 || [Order #3 -> #4] >= 0.20 || [Order #4 -> #5] >= 0.20  || [Order #5+] >= 0.20 ,
-			    "DEPLOY AUTOMATED REPLENISHMENT & ONBOARDING WORKFLOW",
-			    "Standard Transition Sequences"
-			)
-		displayFolder: Customer Churn
-		lineageTag: 3f9e5e41-003c-4d1b-89ac-329d2752cbd4
-
 	measure 'At-Risk Customer Count' =
 			
 			CALCULATE(
@@ -712,7 +657,7 @@ table _Measures
 			    0
 			)
 		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Customer Churn
+		displayFolder: Customer Churn\Visual 2
 		lineageTag: bb05bd53-b819-4500-89b7-7df16b35093a
 
 	measure 'Customer Churn Probability %' =
@@ -721,32 +666,8 @@ table _Measures
 			VAR ChurnedSegmentCustomers = CALCULATE(DISTINCTCOUNT(fact_orders[customer_key]), customer_summary[is_churned] = True)
 			RETURN DIVIDE(ChurnedSegmentCustomers, TotalSegmentCustomers, 0)
 		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Customer Churn
+		displayFolder: Customer Churn\Visual 3
 		lineageTag: 120f170d-96c0-47aa-9e00-c89d32fce974
-
-	measure 'Visual 3 thresholds' =
-			
-			IF(
-			    SELECTEDVALUE(fact_orders[Delivery_Delay_Days]) >= 2,
-			    ">= 2 Days SLA Breach",
-			    "Standard Fulfillment"
-			)
-		displayFolder: Customer Churn
-		lineageTag: 68185a92-c1df-4663-85d4-60d1184f7ad0
-
-	measure 'Visual 4 Thresholds Churn' =
-			
-			IF(
-			    [Profit Margin %] < 0.30,
-			    "REJECT WIN-BACK OFFER (< 30% Corporate Floor)",
-			    IF(
-			        SELECTEDVALUE(fact_orders[Coupon_Tiers]) = "Zero-Discount Points Nudge",
-			        "LEAD WIN-BACK WITH POINTS NUDGE (51.2% Margin)",
-			        "Cap Discount at SAVE15 (Consumer) / SAVE25 (VIP)"
-			    )
-			)
-		displayFolder: Customer Churn
-		lineageTag: 29a46fd9-db36-4cab-852b-f69161843057
 
 	measure 'Customer Cumulative Profit' =
 			
@@ -776,13 +697,40 @@ table _Measures
 		displayFolder: Customer Churn\Visual 5
 		lineageTag: 10834598-79d3-45d7-bb75-6b30a740844d
 
-	measure 'Top At-Risk VIP & Premium Account CLV ($)' =
+	measure 'Top At-Risk VIP & Premium Account CLV ($)' = ```
 			
+			// 1. Calculate CLV for the current customer if eligible
+			VAR BaseCLV = 
+			    IF(
+			        [Filters out unprofitable returners] = 1,
+			        SUM(dim_customer[Customer_Lifetime_Value]),
+			        BLANK()
+			    )
+			
+			// 2. Rank eligible accounts across the full customer table in descending order of CLV
+			VAR AccountRank = 
+			    IF(
+			        NOT(ISBLANK(BaseCLV)),
+			        RANKX(
+			            FILTER(
+			                ALL(dim_customer),
+			                [Filters out unprofitable returners] = 1
+			            ),
+			            CALCULATE(SUM(dim_customer[Customer_Lifetime_Value])),
+			            ,
+			            DESC,
+			            Dense
+			        )
+			    )
+			
+			// 3. Return CLV only for accounts ranked in the Top 10 (return BLANK for rank 11+)
+			RETURN
 			IF(
-			    [Filters out unprofitable returners] = 1,
-			    SUM(dim_customer[Customer_Lifetime_Value]),
+			    NOT(ISBLANK(AccountRank)) && AccountRank <= 10,
+			    BaseCLV,
 			    BLANK()
 			)
+			```
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Customer Churn\Visual 5
 		lineageTag: 07533c08-e652-42c2-a7ef-895df909aeb5
@@ -851,6 +799,243 @@ table _Measures
 		lineageTag: edcc6e44-f6a1-4f05-b218-d5ad16704775
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Cohort Attrition Loss Rate %' = ```
+			
+			VAR CurrentSeq = SELECTEDVALUE(dim_order_transitions[Start_Sequence])
+			VAR CustomersAtCurrentSeq = 
+			    CALCULATE(
+			        DISTINCTCOUNT(fact_orders[customer_key]),
+			        REMOVEFILTERS(fact_orders),
+			        fact_orders[order_sequence] >= CurrentSeq
+			    )
+			VAR CustomersAtNextSeq = 
+			    CALCULATE(
+			        DISTINCTCOUNT(fact_orders[customer_key]),
+			        REMOVEFILTERS(fact_orders),
+			        fact_orders[order_sequence] >= CurrentSeq + 1
+			    )
+			RETURN
+			IF(
+			    ISBLANK(CurrentSeq),
+			    BLANK(),
+			    DIVIDE(CustomersAtCurrentSeq - CustomersAtNextSeq, CustomersAtCurrentSeq, 0)
+			)
+			```
+		displayFolder: Customer Churn\Visual 1
+		lineageTag: c6a65b9d-8c48-4a59-98e0-827df1647645
+
+		formatStringDefinition = "-0.0% Drop"
+
+	measure 'Visual 1 Color' = ```
+			
+			VAR CurrentLossRate = [Cohort Attrition Loss Rate %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(CurrentLossRate), "#4A90E2",
+			    
+			    // Critical Attrition Cliff Threshold (20%+ Loss Rate)
+			    CurrentLossRate >= 0.20, "#EF4444",
+			    
+			    // Secondary / Moderate Transition Phase (10% to 20% Loss Rate)
+			    CurrentLossRate >= 0.10, "#4A90E2", 
+			    
+			    // High-Retention Loyalty Lock-in Zone (< 10% Loss Rate)
+			    "#2ECC71"                           
+			)
+			```
+		displayFolder: Customer Churn\Visual 1
+		lineageTag: 4493ef87-17f0-4533-80bf-56fa1b9675fa
+
+	measure 'Visual 3 Color' =
+			
+			VAR SelectedTier = SELECTEDVALUE(fact_orders[Delay_Status_Tier])
+			RETURN
+			SWITCH(
+			    SelectedTier,
+			    "On-Time / Early", "#2ECC71", -- Emerald Green (Baseline: 11.8%)
+			    "1 Day Late",       "#4A90E2", -- Royal Blue (Moderate: 18.2%)
+			    "2 Days Late",       "#FFC000", -- Amber / Orange (Spike Trigger: 32.5%)
+			    "3+ Days Late",      "#EF4444", -- Crimson Red (Critical Churn: 48.6%)
+			    "#4A90E2"
+			)
+		displayFolder: Customer Churn\Visual 3
+		lineageTag: e28ef94e-f3e3-41e3-99e7-9f61a1017c18
+
+	measure 'Visual 4 Color' = ```
+			
+			VAR SelectedTier = SELECTEDVALUE(fact_orders[Coupon_Tiers])
+			VAR RealizedMargin = [Profit Margin %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(RealizedMargin), "#4A90E2",
+			    -- Below 30% Corporate Margin Floor Threshold -> Crimson Red
+			    RealizedMargin < 0.30, "#EF4444", 
+			    SelectedTier = "Zero-Discount", "#2ECC71", 
+			    SelectedTier = "SAVE15",     "#4A90E2", 
+			    SelectedTier = "SAVE25",          "#FFC000", 
+			    "#EF4444"
+			)
+			```
+		displayFolder: Customer Churn\Visual 4
+		lineageTag: 1792e6e9-2f3a-41db-8cfc-628ca42ca1fb
+
+	measure 'Visual 5 Color' = ```
+			
+			VAR CurrentSegment = SELECTEDVALUE(dim_customer[customer_segment])
+			RETURN
+			SWITCH(
+			    CurrentSegment,
+			    "VIP",     "#EF4444", 
+			    "Premium", "#FFC000", 
+			    "#4A90E2"
+			)
+			```
+		displayFolder: Customer Churn\Visual 5
+		lineageTag: d02c1db5-2ba5-4a1d-b850-90176478403f
+
+	measure 'Visual 3 Color CEO' = ```
+			
+			VAR CurrentCLV = [Average CLV]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(CurrentCLV), "#4A90E2",
+			    
+			    // High Efficiency Benchmark Threshold ($9,200+ CLV -> Royal Blue)
+			    CurrentCLV >= 9200, "#4A90E2",
+			    
+			    // Low Efficiency Benchmark Threshold (< $9,200 CLV -> Light Blue / Gray)
+			    "#5B9BD5"
+			)
+			```
+		displayFolder: CEO
+		lineageTag: 9d8a87fc-ddab-4dcf-8ab9-148d6ff5ed59
+
+	measure 'Visual 1 COO(1)' = ```
+			
+			VAR CurrentReason = SELECTEDVALUE(fact_orders[return_reason])
+			RETURN
+			SWITCH(
+			    CurrentReason,
+			    -- Controllable Warehouse & Logistics Failures (44.3% Combined)
+			    "Wrong Product",           "#EF4444", -- Crimson Red
+			    "Late Delivery",            "#EF4444", -- Crimson Red
+			    "Damaged Product",          "#EF4444", -- Crimson Red
+			    
+			    -- Supplier Quality Hotspot (4.9%)
+			    "Defective Product",        "#FFC000", -- Amber / Orange
+			    
+			    -- Customer & Preference Returns (Default)
+			    "#4A90E2"                             -- Royal Blue
+			)
+			```
+		displayFolder: COO\1
+		lineageTag: 13b0bb5f-133c-49f9-8628-c79111022b17
+
+	measure 'Supplier Category Return Rate %' = ```
+			
+			VAR TotalOrdersInCell = COUNT(fact_orders[order_key])
+			VAR ReturnedOrdersInCell = 
+			    CALCULATE(
+			        COUNT(fact_orders[order_key]),
+			        fact_orders[order_status] = "Returned"
+			    )
+			RETURN
+			IF(
+			    TotalOrdersInCell = 0,
+			    BLANK(),
+			    DIVIDE(ReturnedOrdersInCell, TotalOrdersInCell, 0)
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: COO\1\Visual 2
+		lineageTag: a15332fa-0f17-49e9-b8f9-13f4f828d64b
+
+	measure 'Visual 2 COO1 Color' = ```
+			
+			VAR ReturnRate = [Supplier Category Return Rate %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(ReturnRate), BLANK(),
+			    
+			    -- SCAR Audit Trigger Level (Return Rate >= 8.0% -> Crimson Red)
+			    ReturnRate >= 0.080, "#EF4444", 
+			    
+			    -- Elevated Monitoring Zone (5.0% to 7.9% -> Amber / Yellow)
+			    ReturnRate >= 0.060, "#FFC000", 
+			    
+			    -- Compliant / Low Defect Zone (< 5.0% -> Soft Green)
+			    "#E8F5E9" 
+			)
+			```
+		displayFolder: COO\1
+		lineageTag: af403b60-82f8-410a-b1ef-20e9884d95e2
+
+	measure 'Top Hotspots Return Rate %' = ```
+			
+			VAR TotalOrders = COUNT(fact_orders[order_key])
+			VAR ReturnedOrders = 
+			    CALCULATE(
+			        COUNT(fact_orders[order_key]),
+			        fact_orders[order_status] = "Returned"
+			    )
+			VAR CurrentRate = 
+			    IF(TotalOrders = 0, BLANK(), DIVIDE(ReturnedOrders, TotalOrders, 0))
+			
+			VAR PairRank = 
+			    IF(
+			        NOT(ISBLANK(CurrentRate)),
+			        RANKX(
+			            ALL(dim_product[Supplier_Category_Pair]),
+			            [Supplier Category Return Rate %],
+			            ,
+			            DESC,
+			            Dense
+			        )
+			    )
+			RETURN
+			IF(NOT(ISBLANK(PairRank)) && PairRank <= 10, CurrentRate, BLANK())
+			```
+		displayFolder: COO\1\Visual 2
+		lineageTag: 2936f35f-8a86-4361-9180-0053daab2136
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Visual 2 Bar Color Dynamic' =
+			
+			VAR ReturnRate = [Top Hotspots Return Rate %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(ReturnRate), "#4A90E2",
+			    ReturnRate >= 0.080, "#EF4444", -- Crimson Red (SCAR Audit Trigger >= 8%)
+			    ReturnRate >= 0.070, "#FFC000", -- Amber / Orange (Elevated Monitoring 5%-8%)
+			    "#2ECC71"                       -- Emerald Green (< 5%)
+			)
+		displayFolder: COO\1\Visual 2
+		lineageTag: 055dcf76-21de-4683-b7e8-4c8e15e485f4
+
+	measure 'Visual 3 COO2' = ```
+			
+			VAR CancellationRate = [Cancellation Rate %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(CancellationRate), "#4A90A2",
+			    
+			    -- Failover Threshold Trigger (Cancellation Rate >= 8.0% -> Crimson Red)
+			    CancellationRate >= 0.060, "#D13300", 
+			    
+			    -- Compliant Channel / Gateway Zone (< 8.0% -> Royal Blue)
+			    "#F16660"
+			)
+			```
+		displayFolder: COO\2
+		lineageTag: 99840982-333a-4fc8-9e55-c7a089137d7a
 
 	partition _Measures = m
 		mode: import

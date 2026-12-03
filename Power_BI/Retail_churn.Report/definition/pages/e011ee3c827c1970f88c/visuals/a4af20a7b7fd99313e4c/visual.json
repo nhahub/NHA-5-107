@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a4af20a7b7fd99313e4c",
+  "position": {
+    "x": 90,
+    "y": 320,
+    "z": 13000,
+    "height": 23.75,
+    "width": 628.75,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "🔴 ",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "Controllable Operational Failures",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "  🟧 ",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "Supplier Quality Hotspot",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "   🟦 ",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "Standard Customer Returns",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

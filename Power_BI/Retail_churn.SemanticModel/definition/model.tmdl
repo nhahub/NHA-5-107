@@ -21,6 +21,7 @@ ref table fact_orders
 ref table Calendar
 ref table _Measures
 ref table Bridge_Steps
+ref table dim_order_transitions
 
 ref cultureInfo en-US
 

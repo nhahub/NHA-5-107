@@ -11,10 +11,8 @@ table Bridge_Steps
 			    "Product Cost", -[Total Product Cost],
 			    "Freight", -[Total Shipping Amount]
 			)
-		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 928ca76e-d0b3-4999-bbd4-22e716443190
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
 
 	measure 'Avg CLV by Purchase Stage' =
 			
