@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "660469afafb0a5571443",
   "position": {
     "x": 0,
-    "y": 305,
+    "y": 304.53836118837228,
     "z": 9000,
-    "height": 286.25,
-    "width": 1188.75,
+    "height": 287.52504492086541,
+    "width": 1189.2308070987274,
     "tabOrder": 9000
   },
   "visual": {
@@ -83,7 +83,7 @@
                 "Property": "sales_channel"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -226,6 +226,13 @@
               "expr": {
                 "Literal": {
                   "Value": "17D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
