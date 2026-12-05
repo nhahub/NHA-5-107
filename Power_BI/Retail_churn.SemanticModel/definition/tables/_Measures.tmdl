@@ -560,7 +560,7 @@ table _Measures
 			    )
 			RETURN
 			    DIVIDE ( CLV, CAC )
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: 0.00
 		displayFolder: CFO\2
 		lineageTag: ef483da1-d5fd-4320-9c88-476912fc89dd
 
@@ -621,10 +621,9 @@ table _Measures
 	measure 'Product COGS Share %' =
 			
 			DIVIDE(SUM(fact_order_items[product_cost_local]), SUM(fact_order_items[net_sales_local]), 0)
+		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: CFO\2
 		lineageTag: 204a893a-8e78-4d71-8d19-200e63d61098
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Visual 5 Threshold' =
 			

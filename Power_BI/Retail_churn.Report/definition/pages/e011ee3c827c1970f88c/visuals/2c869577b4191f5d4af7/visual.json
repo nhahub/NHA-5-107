@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2c869577b4191f5d4af7",
   "position": {
-    "x": 1272.5,
-    "y": 320,
-    "z": 13001,
-    "height": 312.5,
-    "width": 625,
-    "tabOrder": 13001
+    "x": 1255.6922941976229,
+    "y": 319.76141397307134,
+    "z": 13000,
+    "height": 312.57576422086754,
+    "width": 641.31924038419368,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "tableEx",
@@ -115,7 +115,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "17D"
                 }
               }
             },
@@ -137,6 +137,13 @@
               "expr": {
                 "Literal": {
                   "Value": "90D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -201,48 +208,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "04e7de89606645e55c0d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_product"
-              }
-            },
-            "Property": "product_supplier"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b1062711be63d1572726",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_product"
-              }
-            },
-            "Property": "product_category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "99eee3510aa44b032895",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Return Rate %"
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "cd58ca907e67764614b3",
         "field": {

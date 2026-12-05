@@ -496,5 +496,89 @@
   "secondLevelElements": "#475569",
   "thirdLevelElements": "#E2E8F0",
   "fourthLevelElements": "#CBD5E1",
-  "secondaryBackground": "#F1F5F9"
+  "secondaryBackground": "#F1F5F9",
+  "textClasses": {
+    "label": {
+      "fontSize": 17
+    },
+    "title": {
+      "fontSize": 20
+    },
+    "header": {
+      "fontSize": 17
+    },
+    "callout": {
+      "fontSize": 45
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "filterCard": [
+          {
+            "$id": "Available",
+            "textSize": 8
+          }
+        ],
+        "outspacePane": [
+          {
+            "titleSize": 9,
+            "headerSize": 9,
+            "searchTextSize": 9,
+            "border": false
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#A6A6A6"
+              }
+            },
+            "width": 2
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true
+          }
+        ],
+        "background": [
+          {
+            "transparency": 0
+          }
+        ],
+        "visualTooltip": [
+          {
+            "fontSize": 13
+          }
+        ],
+        "visualHeaderTooltip": [
+          {
+            "fontSize": 13
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            },
+            "transparency": 14
+          }
+        ]
+      }
+    }
+  }
 }

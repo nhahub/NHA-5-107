@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9fe2b153958879238c2d",
   "position": {
-    "x": 0,
+    "x": 13.610653014005464,
     "y": 706.05262510153341,
     "z": 6000,
     "height": 358.98097324439414,
-    "width": 723.06594136904027,
+    "width": 646.50601816525955,
     "tabOrder": 6000
   },
   "visual": {
@@ -123,6 +123,20 @@
                       "Percent": 0
                     }
                   }
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "25D"
+                }
+              }
+            },
+            "titleBold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -271,6 +285,26 @@
               "expr": {
                 "Literal": {
                   "Value": "29L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "titleBold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "25D"
                 }
               }
             }

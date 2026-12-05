@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a4af20a7b7fd99313e4c",
   "position": {
-    "x": 90,
-    "y": 320,
-    "z": 13000,
-    "height": 23.75,
-    "width": 628.75,
-    "tabOrder": 13000
+    "x": 16.167711942458666,
+    "y": 319.76141397307134,
+    "z": 12000,
+    "height": 32.335423884917333,
+    "width": 1221.5604578746547,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,6 +22,7 @@
                     "value": "🔴 ",
                     "textStyle": {
                       "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   },
@@ -30,6 +31,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   },
@@ -37,6 +39,7 @@
                     "value": "  🟧 ",
                     "textStyle": {
                       "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   },
@@ -45,6 +48,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   },
@@ -52,6 +56,7 @@
                     "value": "   🟦 ",
                     "textStyle": {
                       "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   },
@@ -60,6 +65,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   },
@@ -67,6 +73,7 @@
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Google Sans Flex, Google Sans, Roboto, sans-serif",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   }
