@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "632eb2ea7dd6c0c9466b",
   "position": {
-    "x": 1319.5505617977528,
-    "y": 706.51685393258424,
+    "x": 1319.6694214876034,
+    "y": 706.11570247933889,
     "z": 15000,
-    "height": 357.75280898876406,
-    "width": 584.2696629213483,
+    "height": 358.34710743801656,
+    "width": 584.46280991735534,
     "tabOrder": 15000
   },
   "visual": {
@@ -51,20 +51,6 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Net Sales"
-                }
-              },
-              "queryRef": "_Measures.Total Net Sales",
-              "nativeQueryRef": "Total Net Sales"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Profit Margin %"
                 }
               },
@@ -73,6 +59,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Profit Margin %"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -83,6 +86,26 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }

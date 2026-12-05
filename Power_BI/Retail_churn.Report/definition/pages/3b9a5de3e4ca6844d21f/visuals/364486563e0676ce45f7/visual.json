@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "364486563e0676ce45f7",
   "position": {
     "x": 1315.9550561797753,
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "_Measures.Product COGS Share %",
-              "nativeQueryRef": "Product COGS Share %"
+              "nativeQueryRef": "Product COGS Share %1"
             }
           ]
         }

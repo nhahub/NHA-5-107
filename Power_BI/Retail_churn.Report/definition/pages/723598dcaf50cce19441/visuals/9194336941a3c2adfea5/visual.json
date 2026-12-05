@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "9194336941a3c2adfea5",
   "position": {
     "x": 1617.9663770398995,
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "_Measures.Giveaway % of Net Profit",
-              "nativeQueryRef": "Giveaway % of Net Profit"
+              "nativeQueryRef": "Giveaway % of Net Profit1"
             }
           ]
         }

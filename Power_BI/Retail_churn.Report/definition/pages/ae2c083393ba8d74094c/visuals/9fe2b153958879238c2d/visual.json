@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "9fe2b153958879238c2d",
   "position": {
-    "x": 13.610653014005464,
-    "y": 706.05262510153341,
+    "x": 13.223140495867769,
+    "y": 706.11570247933889,
     "z": 6000,
     "height": 358.98097324439414,
     "width": 646.50601816525955,
@@ -354,5 +354,65 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1f0f809fa37c7a9b014c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_customer"
+              }
+            },
+            "Property": "customer_country"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "355c0660b8355e76a16a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "CLV to CAC Ratio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e2a30021cd3ca254bf19",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Average CAC"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a6751e604fed68bc94f1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Average CLV"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

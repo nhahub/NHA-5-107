@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "2c869577b4191f5d4af7",
   "position": {
-    "x": 1255.6922941976229,
-    "y": 319.76141397307134,
+    "x": 1255.7142857142858,
+    "y": 320,
     "z": 13000,
     "height": 312.57576422086754,
     "width": 641.31924038419368,
@@ -51,14 +51,31 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Return Rate %"
+                  "Property": "Return Rate"
                 }
               },
-              "queryRef": "_Measures.Return Rate %",
-              "nativeQueryRef": "Return Rate %"
+              "queryRef": "_Measures.Supplier Category Return Rate %",
+              "nativeQueryRef": "Return Rate"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Return Rate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -217,7 +234,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Supplier Category Return Rate %"
+            "Property": "Return Rate"
           }
         },
         "type": "Advanced",
@@ -242,7 +259,7 @@
                           "Source": "_"
                         }
                       },
-                      "Property": "Supplier Category Return Rate %"
+                      "Property": "Return Rate"
                     }
                   },
                   "Right": {
@@ -254,8 +271,35 @@
               }
             }
           ]
+        }
+      },
+      {
+        "name": "c3b56bbfab2d7210ff9a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "product_supplier"
+          }
         },
-        "howCreated": "User"
+        "type": "Categorical"
+      },
+      {
+        "name": "b3b02e69fd55390e2533",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "product_category"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

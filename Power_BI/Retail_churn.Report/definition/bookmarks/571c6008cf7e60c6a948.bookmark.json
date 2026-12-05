@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Reset COO 1",
   "name": "571c6008cf7e60c6a948",
   "options": {
@@ -39,7 +39,7 @@
                                     "Source": "_"
                                   }
                                 },
-                                "Property": "Supplier Category Return Rate %"
+                                "Property": "Return Rate"
                               }
                             },
                             "Right": {
@@ -59,7 +59,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Supplier Category Return Rate %"
+                      "Property": "Return Rate"
                     }
                   },
                   "howCreated": 1

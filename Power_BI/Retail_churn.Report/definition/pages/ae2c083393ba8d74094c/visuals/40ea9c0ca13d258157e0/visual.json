@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "40ea9c0ca13d258157e0",
   "position": {
-    "x": 13.610653014005464,
-    "y": 74.858591577030055,
+    "x": 13.571428571428573,
+    "y": 82.5,
     "z": 11000,
     "height": 61.24793856302459,
     "width": 757.09257390405389,
@@ -18,7 +18,7 @@
             "selectedBookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'305ec7b8c1acc1a508d0'"
+                  "Value": "'0c5c93ef657b7f6781e1'"
                 }
               }
             }

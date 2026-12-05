@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "bc061987c42c01b14b2e",
   "position": {
-    "x": 15.311984640756148,
-    "y": 137.80786176680533,
+    "x": 15.714285714285715,
+    "y": 138.57142857142858,
     "z": 8000,
-    "height": 134.40519851330396,
-    "width": 352.17564673739139,
+    "height": 134.28571428571431,
+    "width": 352.85714285714289,
     "tabOrder": 8000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "At-Risk Customer Count"
+                  "Property": "Total Churned CLV"
                 }
               },
               "queryRef": "_Measures.At-Risk Customer Count",
-              "nativeQueryRef": "At-Risk Customer Count"
+              "nativeQueryRef": "Total Churned CLV"
             }
           ]
         }

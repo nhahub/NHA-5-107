@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "a7bc9bbbeef42503e911",
   "position": {
     "x": 839.28571428571422,
@@ -273,6 +273,34 @@
             }
           ]
         }
+      },
+      {
+        "name": "77a05e6dec7690607641",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Expectation Mismatch Return %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "476681967f6d1dee335d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Physical Transit Defect Return %"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

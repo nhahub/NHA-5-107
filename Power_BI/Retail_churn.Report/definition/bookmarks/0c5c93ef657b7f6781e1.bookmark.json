@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Reset Churn",
   "name": "0c5c93ef657b7f6781e1",
   "options": {
@@ -517,7 +517,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "At-Risk Customer Count"
+                      "Property": "Total Churned CLV"
                     }
                   },
                   "howCreated": 0
@@ -554,31 +554,6 @@
               "objects": {}
             }
           },
-          "34cc1964b102e0b5daa4": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "215baeaa7d6d130ed37d",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Segment At-Risk Equity Share %"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "cardVisual",
-              "objects": {}
-            }
-          },
           "e4ede17212ed9880bdf3": {
             "filters": {
               "byExpr": [
@@ -593,31 +568,6 @@
                         }
                       },
                       "Property": "Average CLV"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "cardVisual",
-              "objects": {}
-            }
-          },
-          "d0e0b31fe75c1947db8e": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "ea959c70ebc1a29f5a2a",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Return Rate %"
                     }
                   },
                   "howCreated": 0
