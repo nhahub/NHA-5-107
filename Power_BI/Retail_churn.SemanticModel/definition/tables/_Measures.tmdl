@@ -99,7 +99,7 @@ table _Measures
 
 	measure 'Total Discount Amount' =
 			
-			SUM(fact_order_items[discount_amount_local])
+			SUM(fact_order_items[discount_amount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Financial Metrics
 		lineageTag: 8db10760-d51c-4de8-8618-e619e0bd2c44
