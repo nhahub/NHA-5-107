@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 710.37442123354276,
-        "y": 0
+        "x": 205.76263949687873,
+        "y": 140.93331472388954
       },
       "nodes": [
         {
           "location": {
             "x": 94.425320865006029,
-            "y": 899.54830694532234
+            "y": 963.76104846639441
           },
           "nodeIndex": "Calendar",
           "nodeLineageTag": "043d1bec-ef5f-4b34-b12c-4d35f564476c",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 1426.950258214815,
-            "y": 259.49346573536138
+            "y": 323.70620725643346
           },
           "nodeIndex": "customer_summary",
           "nodeLineageTag": "1c93ca51-e266-402f-b4e1-f13a1962cf64",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 1008.8384101465699,
-            "y": 128.42548304214412
+            "y": 192.6382245632162
           },
           "nodeIndex": "dim_customer",
           "nodeLineageTag": "12700dcb-aed4-4bfa-9b6d-197fe34eea6a",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 884.35057194459773,
-            "y": 825.391276002162
+            "y": 889.60401752323412
           },
           "nodeIndex": "dim_product",
           "nodeLineageTag": "434ac135-ce5a-41b9-8305-6c5f4ed42340",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 554.76133120854354,
-            "y": 523.39963998493931
+            "y": 587.61238150601139
           },
           "nodeIndex": "fact_order_items",
           "nodeLineageTag": "244d3493-a338-4646-a45f-27e16b5db8b9",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 205.30224603421689,
-            "y": 145.33748080901091
+            "y": 209.550222330083
           },
           "nodeIndex": "fact_orders",
           "nodeLineageTag": "2b43cecf-f6dd-4827-aa58-82e78fa5999e",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 1771.5515835460876,
-            "y": 694.88036612335361
+            "y": 759.09310764442569
           },
           "nodeIndex": "_Measures",
           "nodeLineageTag": "e559fc12-007f-4789-8544-08ae51c63de1",
@@ -102,9 +102,22 @@
         {
           "location": {
             "x": 1961.1262626810817,
-            "y": 459.79139082739039
+            "y": 524.00413234846246
           },
           "nodeIndex": "Bridge_Steps",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1957.6223006443468,
+            "y": 293.754329418308
+          },
+          "nodeIndex": "dim_order_transitions",
+          "nodeLineageTag": "fb343cab-1e7d-45b8-abdf-1edff8f8e0b5",
           "size": {
             "height": 200,
             "width": 234

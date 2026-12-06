@@ -90,6 +90,14 @@ table dim_product
 
 		annotation SummarizationSetBy = Automatic
 
+	column Supplier_Category_Pair =
+			
+			dim_product[product_supplier] & " - " & dim_product[product_category]
+		lineageTag: 2b5c80ed-7b51-4c83-b712-0a8c7a7605b3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_product = m
 		mode: import
 		source =

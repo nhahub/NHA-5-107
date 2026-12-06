@@ -110,7 +110,7 @@ table dim_customer
 	column Customer_Lifetime_Value =
 			
 			CALCULATE(
-			    SUM(fact_order_items[net_sales_local])
+			    SUM(fact_order_items[net_sales])
 			)
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 72bb9ba5-d942-4a98-bc41-ea6a3ec3f161

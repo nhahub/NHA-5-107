@@ -4,5 +4,20 @@
   "displayName": "Churn",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "234L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

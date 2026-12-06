@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU09",
@@ -11,9 +11,9 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Commerce_Command_Center06866990234674075.json",
+      "name": "Commerce_Command_Center7846313675900657.json",
       "reportVersionAtImport": {
-        "visual": "2.15.0",
+        "visual": "2.13.0",
         "report": "3.4.0",
         "page": "2.3.1"
       },
@@ -65,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Commerce_Command_Center06866990234674075.json",
-          "path": "Commerce_Command_Center06866990234674075.json",
+          "name": "Commerce_Command_Center7846313675900657.json",
+          "path": "Commerce_Command_Center7846313675900657.json",
           "type": "CustomTheme"
         }
       ]
@@ -79,6 +79,5 @@
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
     "useDefaultAggregateDisplayName": true
-  },
-  "linguisticSchemaSyncVersion": 2
+  }
 }

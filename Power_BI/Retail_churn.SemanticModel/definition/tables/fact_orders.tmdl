@@ -296,13 +296,12 @@ table fact_orders
 
 	column discount_percentage
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f9f10fa3-98e0-44b8-8a28-1732691d070b
 		summarizeBy: none
 		sourceColumn: discount_percentage
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Coupon_Tiers
 		dataType: string
